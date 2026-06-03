@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soiltech Campus - Prototipo</title>
+<style>
+:root{--green:#1f7a4d;--green-dark:#145c39;--green-light:#e8f5ee;--gray:#64748b;--light:#f8fafc;--border:#e2e8f0;--dark:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--dark)}
+.hidden{display:none!important}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:18px 32px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.brand h1{margin:0;font-size:24px;color:var(--green-dark)}
+.brand p{margin:2px 0 0;color:var(--gray);font-size:14px}
+.btn{background:var(--green);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.btn:hover{background:var(--green-dark)}
+.btn.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn.disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
+.container{max-width:1180px;margin:0 auto;padding:34px 24px}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#e8f5ee,#f8fafc)}
+.login-card{width:100%;max-width:430px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:34px;box-shadow:0 20px 55px rgba(15,23,42,.12)}
+.login-card h1{margin:0;color:var(--green-dark);font-size:30px}
+.login-card p{color:var(--gray);line-height:1.5}
+label{font-weight:bold;font-size:14px}
+input{width:100%;border:1px solid var(--border);border-radius:10px;padding:13px;margin:7px 0 16px;font-size:15px}
+.demo{background:var(--green-light);border-radius:12px;padding:12px;font-size:13px;margin-top:16px;color:var(--green-dark)}
+.page-title{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:26px}
+.page-title h2{font-size:36px;margin:0}.page-title p{color:var(--gray);margin:8px 0 0;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.course-card{display:flex;flex-direction:column;min-height:325px}
+.badge{display:inline-block;width:max-content;border-radius:100px;padding:6px 12px;font-size:12px;font-weight:bold;margin-bottom:14px}
+.badge.enabled{background:var(--green-light);color:var(--green-dark)}
+.badge.locked{background:#f1f5f9;color:#64748b}
+.course-card h3{font-size:23px;margin:0 0 8px}.course-card p{color:var(--gray);line-height:1.45}
+.modules{margin-top:12px;padding-left:18px;color:#334155;font-size:14px;line-height:1.8}
+.spacer{flex:1}
+.course-layout{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.sidebar{background:#fff;border:1px solid var(--border);border-radius:20px;padding:18px;position:sticky;top:92px}
+.sidebar button{width:100%;text-align:left;background:#fff;border:1px solid transparent;padding:13px;border-radius:12px;margin-bottom:8px;cursor:pointer;font-weight:bold;color:#334155}
+.sidebar button.active{background:var(--green-light);color:var(--green-dark);border-color:#bbf7d0}
+.video-box{height:360px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:30px;margin-top:16px}
+.play{width:72px;height:72px;background:#fff;color:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:18px}
+.resource-list{display:grid;gap:14px;margin-top:16px}
+.resource{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:14px;padding:16px;background:#fff}
+.resource strong{display:block}.resource span{color:var(--gray);font-size:13px}
+.locked-screen{text-align:center;padding:70px 24px;background:#fff;border:1px solid var(--border);border-radius:22px}
+.locked-screen h2{font-size:32px}
+.footer-note{margin-top:30px;color:var(--gray);font-size:13px;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.course-layout{grid-template-columns:1fr}.page-title{flex-direction:column}}
+</style>
+</head>
+<body>
+<section id="loginPage" class="login-wrap">
+<div class="login-card">
+<h1>Soiltech Campus</h1>
+<p>Acceso privado para estudiantes. Ingresá con tu usuario para ver tus cursos habilitados, materiales, videos y archivos de práctica.</p>
+<label>Usuario o correo</label><input id="email" type="text" value="alumno@soiltech.com">
+<label>Contraseña</label><input id="password" type="password" value="123456">
+<button class="btn" style="width:100%" onclick="login()">Ingresar al campus</button>
+<div class="demo">Usuario demo: alumno@soiltech.com<br>Contraseña demo: 123456</div>
+</div>
+</section>
+
+<section id="dashboardPage" class="hidden">
+<header class="topbar"><div class="brand"><h1>Soiltech Campus</h1><p>Mis cursos y recursos SIG</p></div><button class="btn secondary" onclick="logout()">Cerrar sesión</button></header>
+<main class="container">
+<div class="page-title"><div><h2>Mis cursos disponibles</h2><p>El estudiante solo puede ingresar a los cursos en los que está inscripto. Los demás cursos aparecen bloqueados como oferta disponible.</p></div></div>
+<div class="grid">
+<div class="card course-card"><span class="badge enabled">Habilitado</span><h3>ArcGIS Pro Básico</h3><p>Curso introductorio para crear proyectos, geodatabases, dominios, reglas de atributos, simbología y mapas básicos.</p><ul class="modules"><li>Fundamentos SIG</li><li>Geodatabase</li><li>Dominios y reglas</li><li>Simbología y layouts</li></ul><div class="spacer"></div><button class="btn" onclick="openCourse()">Ingresar al curso</button></div>
+<div class="card course-card"><span class="badge locked">No habilitado</span><h3>ArcGIS Pro Intermedio</h3><p>Curso orientado a geoprocesos, automatización, ModelBuilder, análisis espacial y publicación web.</p><ul class="modules"><li>Geoprocesos</li><li>ModelBuilder</li><li>Mapas web</li><li>Dashboards</li></ul><div class="spacer"></div><button class="btn disabled" onclick="lockedCourse()">Solicitar inscripción</button></div>
+<div class="card course-card"><span class="badge locked">No habilitado</span><h3>ArcGIS Pro Avanzado</h3><p>Curso avanzado con automatización, análisis raster, notebooks, reportes técnicos e integración con ArcGIS Online.</p><ul class="modules"><li>Python y notebooks</li><li>Análisis raster</li><li>Automatización</li><li>Reportes avanzados</li></ul><div class="spacer"></div><button class="btn disabled" onclick="lockedCourse()">Solicitar inscripción</button></div>
+</div>
+<p class="footer-note">Prototipo demostrativo para estructura de plataforma del estudiante.</p>
+</main>
+</section>
+
+<section id="coursePage" class="hidden">
+<header class="topbar"><div class="brand"><h1>ArcGIS Pro Básico</h1><p>Curso habilitado para el estudiante</p></div><button class="btn secondary" onclick="goDashboard()">Volver a mis cursos</button></header>
+<main class="container"><div class="course-layout">
+<aside class="sidebar"><button id="tabVideo" class="active" onclick="showTab('video')">Video tutorial</button><button id="tabManuales" onclick="showTab('manuales')">Manuales</button><button id="tabArchivos" onclick="showTab('archivos')">Archivos de práctica</button></aside>
+<section>
+<div id="videoTab" class="card"><h2>Video tutorial</h2><p>En este apartado se incorporan las grabaciones o videos explicativos de cada clase.</p><div class="video-box"><div class="play">▶</div><h3>Clase 1 — Creación de proyecto y geodatabase</h3><p>Espacio reservado para insertar un video de YouTube, Vimeo o archivo subido al campus.</p></div></div>
+<div id="manualesTab" class="card hidden"><h2>Manuales del curso</h2><p>Materiales en PDF o Word para que el estudiante pueda seguir el paso a paso de cada clase.</p><div class="resource-list"><div class="resource"><div><strong>Guía 1 — Proyecto, geodatabase y dominios</strong><span>PDF / Word</span></div><button class="btn secondary">Descargar</button></div><div class="resource"><div><strong>Guía 2 — Simbología y etiquetado</strong><span>PDF / Word</span></div><button class="btn secondary">Descargar</button></div><div class="resource"><div><strong>Guía 3 — Layout y exportación</strong><span>PDF / Word</span></div><button class="btn secondary">Descargar</button></div></div></div>
+<div id="archivosTab" class="card hidden"><h2>Archivos de práctica</h2><p>Datos necesarios para replicar los ejercicios del curso.</p><div class="resource-list"><div class="resource"><div><strong>LIMITE_ESTABLECIMIENTO.zip</strong><span>Shapefile base del establecimiento</span></div><button class="btn secondary">Descargar</button></div><div class="resource"><div><strong>PARCELAS_EJERCICIO.zip</strong><span>Capas de práctica para simbología y dashboard</span></div><button class="btn secondary">Descargar</button></div><div class="resource"><div><strong>Proyecto_ArcGISPro_Base.aprx</strong><span>Proyecto base opcional</span></div><button class="btn secondary">Descargar</button></div></div></div>
+</section></div></main>
+</section>
+
+<section id="lockedPage" class="hidden">
+<header class="topbar"><div class="brand"><h1>Soiltech Campus</h1><p>Curso no habilitado</p></div><button class="btn secondary" onclick="goDashboard()">Volver a mis cursos</button></header>
+<main class="container"><div class="locked-screen"><h2>Este curso todavía no está habilitado</h2><p>Para acceder a este contenido, el estudiante debe estar inscripto en el curso correspondiente.</p><button class="btn" onclick="goDashboard()">Volver al listado de cursos</button></div></main>
+</section>
+
+<script>
+function login(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden')}
+function logout(){document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('coursePage').classList.add('hidden');document.getElementById('lockedPage').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden')}
+function openCourse(){document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('coursePage').classList.remove('hidden');showTab('video')}
+function lockedCourse(){document.getElementById('dashboardPage').classList.add('hidden');document.getElementById('lockedPage').classList.remove('hidden')}
+function goDashboard(){document.getElementById('coursePage').classList.add('hidden');document.getElementById('lockedPage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden')}
+function showTab(tab){['video','manuales','archivos'].forEach(function(t){document.getElementById(t+'Tab').classList.add('hidden');document.getElementById('tab'+t.charAt(0).toUpperCase()+t.slice(1)).classList.remove('active')});document.getElementById(tab+'Tab').classList.remove('hidden');document.getElementById('tab'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active')}
+</script>
+</body></html>
